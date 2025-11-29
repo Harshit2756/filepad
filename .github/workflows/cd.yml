@@ -7,13 +7,16 @@ on:
 #     branches: [ main ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v3
       - name: Setup node 19
-        uses: actions/setup-node@v2
+        uses: actions/setup-node@v3
         with:
           node-version: 19.x
       - name: Build Project
